@@ -1,0 +1,18 @@
+{
+  "dashboardMetadata": {
+    "name": "SLO Overview (example)",
+    "owner": "sre"
+  },
+  "tiles": [
+    {
+      "name": "Availability SLO",
+      "tileType": "SLO",
+      "sloId": "example-slo-id"
+    },
+    {
+      "name": "Error budget remaining",
+      "tileType": "DATA_EXPLORER",
+      "query": "timeseries avg(dt.slo.error_budget)"
+    }
+  ]
+}

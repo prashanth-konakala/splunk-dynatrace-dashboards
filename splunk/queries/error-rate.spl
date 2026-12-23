@@ -1,0 +1,5 @@
+index=app sourcetype=access_log
+| bin _time span=5m
+| stats count as total, sum(eval(status>=500)) as errors by _time, service
+| eval error_rate_pct = round(100*errors/total, 2)
+| where total > 100

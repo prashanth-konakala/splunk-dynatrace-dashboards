@@ -1,0 +1,18 @@
+{
+  "dashboardMetadata": {
+    "name": "Service Health (example)",
+    "owner": "sre"
+  },
+  "tiles": [
+    {
+      "name": "Error rate %",
+      "tileType": "DATA_EXPLORER",
+      "query": "timeseries avg(dt.service.request.failure_count)"
+    },
+    {
+      "name": "Response time p95",
+      "tileType": "DATA_EXPLORER",
+      "query": "timeseries percentile(dt.service.request.response_time,95)"
+    }
+  ]
+}

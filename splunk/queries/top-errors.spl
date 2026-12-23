@@ -1,0 +1,4 @@
+index=app level=ERROR earliest=-24h
+| stats count by service, error_signature
+| sort - count
+| head 20

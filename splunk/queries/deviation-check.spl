@@ -1,0 +1,6 @@
+index=app sourcetype=access_log earliest=-7d
+| bin _time span=1h
+| stats count as requests by _time, service
+| streamstats window=24 avg(requests) as baseline, stdev(requests) as sd by service
+| eval deviation = if(sd>0, (requests-baseline)/sd, 0)
+| where abs(deviation) > 3

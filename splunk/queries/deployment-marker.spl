@@ -1,0 +1,3 @@
+index=deployments
+| table _time, service, version, environment, actor, result
+| sort - _time

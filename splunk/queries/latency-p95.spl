@@ -1,0 +1,3 @@
+index=app sourcetype=access_log
+| bin _time span=5m
+| stats perc95(response_time_ms) as p95_ms, perc50(response_time_ms) as p50_ms by _time, service
